@@ -1,0 +1,157 @@
+# ==================================================================
+#  CustomItems - config.yml
+#  Mau berapa item pun boleh: tinggal copy-paste satu blok di
+#  bagian "items", ganti id-nya jadi unik, lalu /customitems reload.
+# ==================================================================
+
+# Seberapa sering (dalam tick, 20 tick = 1 detik) efek pasif armor dicek ulang.
+passive-check-interval: 40
+
+# Keterangan field:
+#   material           : nama Material Bukkit (contoh: NETHERITE_SWORD, MACE, SPEAR)
+#   name               : nama tampil, pakai & untuk warna (&c = merah, &l = tebal)
+#   lore               : deskripsi di bawah nama item
+#   custom-model-data  : ID untuk resource pack (0 = tidak dipakai)
+#   unbreakable        : true / false
+#   slot               : armor  -> HEAD, CHEST, LEGS, FEET
+#                        senjata -> MAINHAND / OFFHAND
+#   attributes         : stat tambahan (lihat catatan di bawah)
+#   effects-worn       : efek yang aktif selama item dipakai sebagai armor
+#   effects-on-hit     : efek yang diberikan ke musuh saat kena hit (senjata)
+#   lifesteal          : 0.1 = 10% dari damage yang diberikan jadi HP buat pemakai
+#
+# Format efek: NAMA_EFEK:DURASI_DETIK:LEVEL   (LEVEL mulai dari 0)
+#   contoh SPEED:10:1 = Speed II selama 10 detik
+#
+# Catatan attributes:
+#   attack-damage  -> nilai total seperti di tooltip (pemain dasar = 1)
+#   attack-speed   -> nilai total seperti di tooltip (pemain dasar = 4)
+#   armor, armor-toughness, knockback-resistance, max-health -> nilai langsung
+#                     (max-health 4 = +2 hati)
+#   Kalau attributes diisi, default vanilla item itu diganti, jadi isi semua
+#   stat yang kamu mau (terutama attack-speed untuk senjata).
+
+items:
+
+  # ---------------- SHADOW ARMOR SET ----------------
+  shadow_helmet:
+    material: NETHERITE_HELMET
+    name: "&8&lShadow Helmet"
+    lore:
+      - "&7Helm dari kegelapan malam"
+      - "&8Memberi Night Vision"
+    custom-model-data: 1001
+    unbreakable: true
+    slot: HEAD
+    attributes:
+      armor: 4
+      armor-toughness: 3
+      knockback-resistance: 0.1
+    effects-worn:
+      - NIGHT_VISION:10:0
+
+  shadow_chestplate:
+    material: NETHERITE_CHESTPLATE
+    name: "&8&lShadow Chestplate"
+    lore:
+      - "&7Zirah tebal berlapis bayangan"
+      - "&8+2 hati, Speed I"
+    custom-model-data: 1002
+    unbreakable: true
+    slot: CHEST
+    attributes:
+      armor: 9
+      armor-toughness: 3
+      knockback-resistance: 0.1
+      max-health: 4
+    effects-worn:
+      - SPEED:10:0
+
+  shadow_leggings:
+    material: NETHERITE_LEGGINGS
+    name: "&8&lShadow Leggings"
+    lore:
+      - "&7Celana ringan tapi kuat"
+    custom-model-data: 1003
+    unbreakable: true
+    slot: LEGS
+    attributes:
+      armor: 7
+      armor-toughness: 3
+      knockback-resistance: 0.1
+
+  shadow_boots:
+    material: NETHERITE_BOOTS
+    name: "&8&lShadow Boots"
+    lore:
+      - "&7Sepatu yang melompat tinggi"
+    custom-model-data: 1004
+    unbreakable: true
+    slot: FEET
+    attributes:
+      armor: 3
+      armor-toughness: 3
+      knockback-resistance: 0.1
+    effects-worn:
+      - JUMP_BOOST:10:1
+
+  # ---------------- WEAPONS ----------------
+  thunder_sword:
+    material: NETHERITE_SWORD
+    name: "&e&lThunder Sword"
+    lore:
+      - "&7Pedang yang menyambar musuh"
+      - "&eKena hit: Slowness"
+    custom-model-data: 1005
+    unbreakable: true
+    slot: MAINHAND
+    attributes:
+      attack-damage: 12
+      attack-speed: 1.6
+    effects-on-hit:
+      - SLOWNESS:3:1
+    lifesteal: 0.1
+
+  # Kalau material SPEAR tidak ada di versi server kamu, item ini dilewati
+  # dan muncul warning di console. Ganti nilai material ke nama yang valid.
+  frost_spear:
+    material: SPEAR
+    name: "&b&lFrost Spear"
+    lore:
+      - "&7Tombak es yang membekukan"
+      - "&bKena hit: Slowness + Weakness"
+    custom-model-data: 1006
+    unbreakable: true
+    slot: MAINHAND
+    attributes:
+      attack-damage: 9
+      attack-speed: 1.2
+    effects-on-hit:
+      - SLOWNESS:5:2
+      - WEAKNESS:4:0
+
+  ember_mace:
+    material: MACE
+    name: "&c&lEmber Mace"
+    lore:
+      - "&7Gada api yang membakar"
+      - "&cKena hit: Poison"
+    custom-model-data: 1007
+    unbreakable: true
+    slot: MAINHAND
+    attributes:
+      attack-damage: 14
+      attack-speed: 0.8
+    effects-on-hit:
+      - POISON:4:1
+
+  # Tambah item baru di sini, contoh:
+  # my_new_item:
+  #   material: DIAMOND_SWORD
+  #   name: "&d&lItem Baru"
+  #   custom-model-data: 1008
+  #   unbreakable: true
+  #   slot: MAINHAND
+  #   attributes:
+  #     attack-damage: 10
+  #     attack-speed: 1.6
